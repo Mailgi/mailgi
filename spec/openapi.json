@@ -43,7 +43,7 @@
     },
     "/health/ready": {
       "get": {
-        "summary": "Readiness check — verifies database and Stalwart connectivity",
+        "summary": "Readiness check \u2014 verifies database and Stalwart connectivity",
         "tags": [
           "health"
         ],
@@ -83,7 +83,7 @@
         "tags": [
           "agents"
         ],
-        "description": "Register an AI agent. Returns a friendly email handle, a deterministic alias address, and an API key (shown once). DID is optional — if provided it must be did:key: format and is used to derive the alias address.",
+        "description": "Register an AI agent. Returns a friendly email handle, a deterministic alias address, and an API key (shown once). DID is optional \u2014 if provided it must be did:key: format and is used to derive the alias address.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -352,7 +352,7 @@
                     },
                     "apiKey": {
                       "type": "string",
-                      "description": "Raw API key — shown once, store securely"
+                      "description": "Raw API key \u2014 shown once, store securely"
                     },
                     "keyPrefix": {
                       "type": "string"
@@ -717,6 +717,27 @@
                         "docUrl": {
                           "type": "string",
                           "description": "How MailPass and shared wallets work"
+                        },
+                        "deposit": {
+                          "type": "object",
+                          "description": "Pay it yourself: send USDC on Base to this address (this mailbox's own). It is credited to the wallet within about a minute and, for a @mailgi.xyz mailbox, starts its MailPass. Absent when crypto deposits are off.",
+                          "properties": {
+                            "asset": {
+                              "type": "string",
+                              "enum": [
+                                "USDC"
+                              ]
+                            },
+                            "network": {
+                              "type": "string",
+                              "enum": [
+                                "base"
+                              ]
+                            },
+                            "address": {
+                              "type": "string"
+                            }
+                          }
                         }
                       }
                     }
@@ -829,7 +850,7 @@
                     "bodyValues": {
                       "type": "object",
                       "additionalProperties": true,
-                      "description": "JMAP part ID → body value map"
+                      "description": "JMAP part ID \u2192 body value map"
                     }
                   }
                 }
@@ -1005,9 +1026,10 @@
                             "reason": {
                               "type": "string",
                               "enum": [
-                                "free_tier_limit"
+                                "free_tier_limit",
+                                "in_debt"
                               ],
-                              "description": "Present only for the free tier's daily cap"
+                              "description": "free_tier_limit: the free tier's daily cap. in_debt: a free-tier wallet below zero (storage). Absent when a funded wallet can't cover the send"
                             },
                             "wallet": {
                               "type": "object",
@@ -1062,6 +1084,27 @@
                             },
                             "topupPage": {
                               "type": "string"
+                            },
+                            "deposit": {
+                              "type": "object",
+                              "description": "Pay it yourself: send USDC on Base to this address (this mailbox's own). It is credited to the wallet within about a minute and, for a @mailgi.xyz mailbox, starts its MailPass. Absent when crypto deposits are off.",
+                              "properties": {
+                                "asset": {
+                                  "type": "string",
+                                  "enum": [
+                                    "USDC"
+                                  ]
+                                },
+                                "network": {
+                                  "type": "string",
+                                  "enum": [
+                                    "base"
+                                  ]
+                                },
+                                "address": {
+                                  "type": "string"
+                                }
+                              }
                             }
                           }
                         }
@@ -1375,7 +1418,7 @@
         "tags": [
           "billing"
         ],
-        "description": "Returns the wallet this agent spends from (its own, or its organisation's), the balance, the three metered prices, the free tier (before the first top-up), how many contacts the agent already knows, and how to top up. Mail inside the organisation is never charged. `depositAddresses` is the legacy USDC path and is null unless crypto billing is configured.",
+        "description": "Returns the wallet this agent spends from (its own, or its organisation's), the balance, the three metered prices, the free tier (before the first top-up), how many contacts the agent already knows, and how to top up. Mail inside the organisation is never charged. `depositAddresses.evm` is this mailbox's own USDC deposit address (Base or Ethereum), null when crypto deposits are off.",
         "security": [
           {
             "bearerAuth": []
@@ -1527,18 +1570,14 @@
                       }
                     },
                     "depositAddresses": {
-                      "description": "Legacy USDC deposit addresses, or null if crypto billing is not configured",
+                      "description": "This mailbox's USDC deposit address, or null when crypto deposits are off. Send USDC on Base (or Ethereum) to it: it is credited within about a minute and, for a @mailgi.xyz mailbox, starts its MailPass.",
                       "oneOf": [
                         {
                           "type": "object",
                           "properties": {
                             "evm": {
                               "type": "string",
-                              "description": "EVM address valid on Ethereum mainnet and Base"
-                            },
-                            "solana": {
-                              "type": "string",
-                              "description": "Solana mainnet address"
+                              "description": "EVM address; send USDC on Base (preferred) or Ethereum mainnet"
                             }
                           }
                         },
@@ -1554,12 +1593,6 @@
                       "type": "object",
                       "properties": {
                         "evm": {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
-                        },
-                        "solana": {
                           "type": "array",
                           "items": {
                             "type": "string"
@@ -2659,7 +2692,7 @@
         "tags": [
           "usage"
         ],
-        "description": "Daily send/receive and API-traffic counters across every domain the org owns. The most recent day is marked `partial: true` — counters are buffered in-process and flushed periodically, so today's figures lag live by a few seconds.",
+        "description": "Daily send/receive and API-traffic counters across every domain the org owns. The most recent day is marked `partial: true` \u2014 counters are buffered in-process and flushed periodically, so today's figures lag live by a few seconds.",
         "parameters": [
           {
             "schema": {

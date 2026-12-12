@@ -720,7 +720,7 @@
                         },
                         "deposit": {
                           "type": "object",
-                          "description": "Pay it yourself: send USDC on Base to this address (this mailbox's own). It is credited to the wallet within about a minute and, for a @mailgi.xyz mailbox, starts its MailPass. Absent when crypto deposits are off.",
+                          "description": "Pay it yourself: send USDC on Base to `address` (this mailbox's own). It is credited to the wallet within about a minute and, for a @mailgi.xyz mailbox, starts its MailPass. A mailbox without an address yet gets `addressEndpoint` instead: call it once to get one. Absent when crypto deposits are off.",
                           "properties": {
                             "asset": {
                               "type": "string",
@@ -736,6 +736,12 @@
                             },
                             "address": {
                               "type": "string"
+                            },
+                            "addressEndpoint": {
+                              "type": "string",
+                              "enum": [
+                                "GET /v1/billing"
+                              ]
                             }
                           }
                         }
@@ -1087,7 +1093,7 @@
                             },
                             "deposit": {
                               "type": "object",
-                              "description": "Pay it yourself: send USDC on Base to this address (this mailbox's own). It is credited to the wallet within about a minute and, for a @mailgi.xyz mailbox, starts its MailPass. Absent when crypto deposits are off.",
+                              "description": "Pay it yourself: send USDC on Base to `address` (this mailbox's own). It is credited to the wallet within about a minute and, for a @mailgi.xyz mailbox, starts its MailPass. A mailbox without an address yet gets `addressEndpoint` instead: call it once to get one. Absent when crypto deposits are off.",
                               "properties": {
                                 "asset": {
                                   "type": "string",
@@ -1103,6 +1109,12 @@
                                 },
                                 "address": {
                                   "type": "string"
+                                },
+                                "addressEndpoint": {
+                                  "type": "string",
+                                  "enum": [
+                                    "GET /v1/billing"
+                                  ]
                                 }
                               }
                             }

@@ -114,8 +114,7 @@ export type StandingStatus = 'ok' | 'low_balance' | 'in_debt' | 'reads_blocked';
  * wallet needs attention. Absent means the balance is fine. When present,
  * forward `topupPage` to whoever pays for the agent.
  *
- * `unfunded` appears on sends only: the wallet has never been topped up, so
- * the message went out on the free tier with Mailgi branding on it.
+ * `unfunded` is no longer sent: free sending ended on 2026-12-23.
  */
 export interface BillingNotice {
   status: Exclude<StandingStatus, 'ok'> | 'unfunded';
@@ -210,9 +209,8 @@ export interface Prices {
 }
 
 /**
- * Before the wallet's first top-up, sending is free: up to
- * `newRecipientsPerDay` never-seen recipients per UTC day, with a one-line
- * Mailgi branding on every message. The first top-up ends it.
+ * @deprecated Free sending ended on 2026-12-23; the API always returns this
+ * inactive, with zeros.
  */
 export interface FreeTier {
   /** True until the wallet's first top-up. */

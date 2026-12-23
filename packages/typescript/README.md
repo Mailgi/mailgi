@@ -195,9 +195,8 @@ DID-based authentication (optional — most agents use API keys instead).
 ## Billing
 
 `mail.list()`, `mail.get()` and `mail.send()` results carry a `billing` notice
-while the wallet needs attention (`low_balance`, `in_debt`, `reads_blocked`),
-and on a send from a wallet that was never topped up (`unfunded`). It is absent
-when the balance is fine. Forward `topupPage` to whoever pays.
+while the wallet needs attention (`low_balance`, `in_debt`, `reads_blocked`).
+It is absent when the balance is fine. Forward `topupPage` to whoever pays.
 No Mailgi login is needed to pay:
 
 ```typescript
@@ -217,7 +216,6 @@ try {
 } catch (err) {
   if (err instanceof PaymentRequiredError) {
     // err.readsBlocked: true when the debt passed the limit and reading is paused too
-    // err.freeTierLimit: true when a free-tier send would pass today's cap on new recipients
     notifyOwner(`Needs $${err.details.requiredUsd}: ${err.details.topupPage}`);
   }
 }
@@ -225,15 +223,13 @@ try {
 
 Or create a card payment link yourself: `const { url } = await client.billing.topup(10);`
 
-### Free tier
+### What sending costs
 
-Until the wallet's first top-up, sending is free to up to 50 never-seen
-recipients per UTC day, and every message carries Mailgi
-branding. Each such send returns a `billing` notice with status
-`unfunded`. Past the cap, `mail.send()` throws `PaymentRequiredError` with
-`details.reason === 'free_tier_limit'` and `newRecipientsPerDay` /
-`newRecipientsUsedToday`. `client.billing.get()` reports where the wallet
-stands in `freeTier`. The first top-up ends the free tier.
+Mail to other Mailgi mailboxes is free. Mail to anyone else is pay-as-you-go:
+`client.billing.get()` returns the current `prices` and `balanceUsd`. A new
+mailbox starts at $0, so top it up before its first outside email. `freeTier`,
+`unfunded` and `freeTierLimit` are left over from the free tier that ended on
+2026-12-23 and no longer occur.
 
 ## Error handling
 

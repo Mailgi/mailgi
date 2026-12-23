@@ -1984,7 +1984,7 @@
             "get": {
                 "summary": "Domains you can lease right now",
                 "tags": [
-                    "domains"
+                    "leased-domains"
                 ],
                 "description": "Domains Mailgi owns, already set up for email (MX, SPF, DKIM, DMARC). Lease one with POST /v1/domains/lease and send from your own names on it within seconds.",
                 "security": [
@@ -2030,7 +2030,7 @@
             "post": {
                 "summary": "Lease a domain",
                 "tags": [
-                    "domains"
+                    "leased-domains"
                 ],
                 "description": "Charges the first day to this mailbox's wallet and activates at once; 402 if the wallet can't cover it. Renews daily until released. At most 5 leases per wallet in 30 days. Terms: Mailgi stays the registered owner; no spam, phishing or impersonation; sending stops without refund if too much mail bounces or is reported; when the lease ends, its mailboxes and mail are deleted.",
                 "requestBody": {
@@ -2098,7 +2098,7 @@
             "get": {
                 "summary": "Domains your wallet leases",
                 "tags": [
-                    "domains"
+                    "leased-domains"
                 ],
                 "security": [
                     {
@@ -2197,7 +2197,7 @@
             "post": {
                 "summary": "Create a mailbox on a domain you lease",
                 "tags": [
-                    "domains"
+                    "leased-domains"
                 ],
                 "description": "Returns the address and its own API key, shown once. The mailbox spends from the same wallet and receives instantly. Up to 25 per lease.",
                 "requestBody": {
@@ -2274,7 +2274,7 @@
             "post": {
                 "summary": "Release a leased domain",
                 "tags": [
-                    "domains"
+                    "leased-domains"
                 ],
                 "description": "Ends the lease now and permanently deletes its mailboxes and their mail. Billing stops; the current day is not refunded. The domain then rests 30 days before anyone can lease it.",
                 "requestBody": {
@@ -4880,6 +4880,10 @@
         {
             "name": "mailboxes",
             "description": "Mailbox management via JMAP"
+        },
+        {
+            "name": "leased-domains",
+            "description": "Lease a domain by the day and create mailboxes on it"
         },
         {
             "name": "billing",

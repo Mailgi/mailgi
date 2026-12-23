@@ -1027,6 +1027,10 @@
                                                 "details": {
                                                     "type": "object",
                                                     "properties": {
+                                                        "reason": {
+                                                            "type": "string",
+                                                            "description": "lease_unpaid when a leased domain's day is unpaid; absent when the send itself costs too much"
+                                                        },
                                                         "wallet": {
                                                             "type": "object",
                                                             "properties": {
@@ -1472,6 +1476,10 @@
                                                 "mailPassUsd": {
                                                     "type": "number",
                                                     "description": "Per mailbox per month: instant inbound for a @mailgi.xyz mailbox. Without it, inbound mail from outside the wallet arrives 15 minutes late"
+                                                },
+                                                "domainLeaseDayUsd": {
+                                                    "type": "number",
+                                                    "description": "Per leased domain per started day (GET /v1/domains/available)"
                                                 }
                                             }
                                         },
@@ -1892,6 +1900,7 @@
                                                             "refund",
                                                             "dispute",
                                                             "pass",
+                                                            "lease",
                                                             "adjustment"
                                                         ]
                                                     },
@@ -1962,6 +1971,363 @@
                                         },
                                         "offset": {
                                             "type": "number"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/domains/available": {
+            "get": {
+                "summary": "Domains you can lease right now",
+                "tags": [
+                    "domains"
+                ],
+                "description": "Domains Mailgi owns, already set up for email (MX, SPF, DKIM, DMARC). Lease one with POST /v1/domains/lease and send from your own names on it within seconds.",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Default Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "domains": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "domain": {
+                                                        "type": "string"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "pricePerDayUsd": {
+                                            "type": "number",
+                                            "description": "Per domain, per started day, charged up front"
+                                        },
+                                        "docUrl": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/domains/lease": {
+            "post": {
+                "summary": "Lease a domain",
+                "tags": [
+                    "domains"
+                ],
+                "description": "Charges the first day to this mailbox's wallet and activates at once; 402 if the wallet can't cover it. Renews daily until released. At most 5 leases per wallet in 30 days. Terms: Mailgi stays the registered owner; no spam, phishing or impersonation; sending stops without refund if too much mail bounces or is reported; when the lease ends, its mailboxes and mail are deleted.",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "domain",
+                                    "acceptTerms"
+                                ],
+                                "properties": {
+                                    "domain": {
+                                        "type": "string",
+                                        "maxLength": 253,
+                                        "description": "One from GET /v1/domains/available"
+                                    },
+                                    "acceptTerms": {
+                                        "type": "boolean",
+                                        "description": "Must be true: you accept the lease terms above"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Default Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "domain": {
+                                            "type": "string"
+                                        },
+                                        "paidUntil": {
+                                            "type": "string",
+                                            "format": "date-time"
+                                        },
+                                        "pricePerDayUsd": {
+                                            "type": "number",
+                                            "description": "Per domain, per started day, charged up front"
+                                        },
+                                        "mailboxEndpoint": {
+                                            "type": "string",
+                                            "description": "Create your first address here"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/domains/": {
+            "get": {
+                "summary": "Domains your wallet leases",
+                "tags": [
+                    "domains"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Default Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "domains": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "domain": {
+                                                        "type": "string"
+                                                    },
+                                                    "status": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "active",
+                                                            "unpaid",
+                                                            "sending_stopped"
+                                                        ],
+                                                        "description": "unpaid: sending paused until the wallet is topped up. sending_stopped: too much mail bounced; receiving still works."
+                                                    },
+                                                    "leasedAt": {
+                                                        "type": "string",
+                                                        "format": "date-time"
+                                                    },
+                                                    "paidUntil": {
+                                                        "type": "string",
+                                                        "format": "date-time"
+                                                    },
+                                                    "releasedIfUnpaidAt": {
+                                                        "type": "string",
+                                                        "format": "date-time",
+                                                        "description": "If unpaid until then, the domain and its mail are released"
+                                                    },
+                                                    "mailboxes": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "last3Days": {
+                                                        "type": "object",
+                                                        "description": "Sending stops at 10 or more bounces that are also 10% or more of recipients",
+                                                        "properties": {
+                                                            "recipients": {
+                                                                "type": "number"
+                                                            },
+                                                            "bounces": {
+                                                                "type": "number"
+                                                            },
+                                                            "bounceRate": {
+                                                                "type": "number"
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "pricePerDayUsd": {
+                                            "type": "number",
+                                            "description": "Per domain, per started day, charged up front"
+                                        },
+                                        "balanceUsd": {
+                                            "type": "number"
+                                        },
+                                        "daysCovered": {
+                                            "type": [
+                                                "null",
+                                                "number"
+                                            ],
+                                            "description": "Further whole days the balance pays for all your leases, before sending costs"
+                                        },
+                                        "leasesLeft": {
+                                            "type": "number",
+                                            "description": "New leases this wallet can still start in the current 30 days"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/domains/{domain}/mailboxes": {
+            "post": {
+                "summary": "Create a mailbox on a domain you lease",
+                "tags": [
+                    "domains"
+                ],
+                "description": "Returns the address and its own API key, shown once. The mailbox spends from the same wallet and receives instantly. Up to 25 per lease.",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "localPart"
+                                ],
+                                "properties": {
+                                    "localPart": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 64,
+                                        "description": "The part before the @"
+                                    },
+                                    "label": {
+                                        "type": "string",
+                                        "maxLength": 80
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "parameters": [
+                    {
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 253
+                        },
+                        "in": "path",
+                        "name": "domain",
+                        "required": true
+                    }
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Default Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "agentId": {
+                                            "type": "string"
+                                        },
+                                        "emailAddress": {
+                                            "type": "string"
+                                        },
+                                        "aliasAddress": {
+                                            "type": "string"
+                                        },
+                                        "apiKey": {
+                                            "type": "string",
+                                            "description": "Shown once"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/domains/{domain}/release": {
+            "post": {
+                "summary": "Release a leased domain",
+                "tags": [
+                    "domains"
+                ],
+                "description": "Ends the lease now and permanently deletes its mailboxes and their mail. Billing stops; the current day is not refunded. The domain then rests 30 days before anyone can lease it.",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "confirm"
+                                ],
+                                "properties": {
+                                    "confirm": {
+                                        "type": "string",
+                                        "description": "The domain name again, to confirm deleting its mail"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "parameters": [
+                    {
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 253
+                        },
+                        "in": "path",
+                        "name": "domain",
+                        "required": true
+                    }
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Default Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "domain": {
+                                            "type": "string"
+                                        },
+                                        "status": {
+                                            "type": "string",
+                                            "enum": [
+                                                "released"
+                                            ]
                                         }
                                     }
                                 }
@@ -2866,6 +3232,10 @@
                                                 "mailPassUsd": {
                                                     "type": "number",
                                                     "description": "Per mailbox per month: instant inbound for a @mailgi.xyz mailbox. Without it, inbound mail from outside the wallet arrives 15 minutes late"
+                                                },
+                                                "domainLeaseDayUsd": {
+                                                    "type": "number",
+                                                    "description": "Per leased domain per started day (GET /v1/domains/available)"
                                                 }
                                             }
                                         },
@@ -3116,6 +3486,7 @@
                                                             "refund",
                                                             "dispute",
                                                             "pass",
+                                                            "lease",
                                                             "adjustment"
                                                         ]
                                                     },

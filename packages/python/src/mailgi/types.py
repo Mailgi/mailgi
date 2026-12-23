@@ -155,8 +155,7 @@ class BillingNotice(TypedDict):
     while the wallet needs attention. Absent means the balance is fine. When
     present, forward ``topupPage`` to whoever pays for the agent.
 
-    ``unfunded`` appears on sends only: the wallet has never been topped up,
-    so the message went out on the free tier, with Mailgi branding.
+    ``unfunded`` is no longer sent: free sending ended on 2026-12-23.
     """
 
     status: Literal["low_balance", "in_debt", "reads_blocked", "unfunded"]
@@ -256,9 +255,8 @@ class Topup(TypedDict):
 
 
 class FreeTier(TypedDict):
-    """Before the wallet's first top-up, sending is free: up to
-    ``newRecipientsPerDay`` never-seen recipients per UTC day, with a one-line
-    Mailgi branding on every message. The first top-up ends it.
+    """Deprecated: free sending ended on 2026-12-23. The API always returns
+    this inactive, with zeros.
     """
 
     active: bool  # True until the wallet's first top-up

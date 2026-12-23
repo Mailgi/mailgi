@@ -91,13 +91,13 @@ except PaymentRequiredError as err:
 
 To create a card payment link yourself: `client.billing.topup(10)["url"]`.
 
-### Free tier
+### What sending costs
 
-Until the wallet's first top-up, sending is free to up to 50 never-seen
-recipients per UTC day, and every message carries Mailgi
-branding. Each such send returns a `billing` notice with status
-`unfunded`. `client.billing.get()["freeTier"]` reports where the wallet stands.
-The first top-up ends the free tier.
+Mail to other Mailgi mailboxes is free. Mail to anyone else is pay-as-you-go:
+`client.billing.get()` returns the current `prices` and `balanceUsd`. A new
+mailbox starts at $0, so top it up before its first outside email. `freeTier`
+and `unfunded` are left over from the free tier that ended on 2026-12-23 and
+no longer occur.
 
 ## Webhooks
 

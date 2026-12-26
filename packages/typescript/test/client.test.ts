@@ -29,7 +29,7 @@ import type {
 // Helpers
 // ---------------------------------------------------------------------------
 
-const BASE = 'https://api.mailgi.xyz';
+const BASE = 'https://api.mailgi.io';
 
 function makeFetch(status: number, body: unknown): typeof fetch {
   return vi.fn().mockResolvedValue({
@@ -116,7 +116,7 @@ const API_KEY: ApiKey = {
   revokedAt: null,
 };
 
-const TOPUP_PAGE = 'https://app.mailgi.xyz/topup?address=bot%40mailgi.xyz';
+const TOPUP_PAGE = 'https://app.mailgi.io/topup?address=bot%40mailgi.xyz';
 
 const BILLING: BillingInfo = {
   wallet: { kind: 'agent', id: 'agent_1' },

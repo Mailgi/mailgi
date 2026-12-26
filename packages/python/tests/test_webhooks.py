@@ -17,7 +17,7 @@ BODY = json.dumps({
     "receivedAt": "2026-10-31T00:00:00.000Z",
     "size": 1024,
     "spam": False,
-    "fetchUrl": "https://api.mailgi.xyz/v1/mail/M1",
+    "fetchUrl": "https://api.mailgi.io/v1/mail/M1",
 })
 
 

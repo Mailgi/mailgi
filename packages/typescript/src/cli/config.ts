@@ -15,7 +15,7 @@ export interface Config {
   agents: Record<string, AgentEntry>; // keyed by full email address
 }
 
-const DEFAULT_BASE_URL = 'https://api.mailgi.xyz';
+const DEFAULT_BASE_URL = 'https://api.mailgi.io';
 const CONFIG_DIR = path.join(os.homedir(), '.mailgi');
 const CONFIG_PATH = path.join(CONFIG_DIR, 'config.json');
 

@@ -70,7 +70,7 @@ API_KEY = {
     "revokedAt": None,
 }
 
-TOPUP_PAGE = "https://app.mailgi.xyz/topup?address=bot%40mailgi.xyz"
+TOPUP_PAGE = "https://app.mailgi.io/topup?address=bot%40mailgi.xyz"
 
 BILLING = {
     "wallet": {"kind": "agent", "id": "agent_1"},
@@ -514,7 +514,7 @@ def test_api_key_can_be_set_later():
     client = MailgiClient(transport=t)
     client.api_key = "later"
     client.agents.me()
-    assert t.url == "https://api.mailgi.xyz/v1/agents/me"
+    assert t.url == "https://api.mailgi.io/v1/agents/me"
     assert t.headers["Authorization"] == "Bearer later"
 
 

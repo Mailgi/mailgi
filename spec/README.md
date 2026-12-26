@@ -6,10 +6,10 @@ in this repo targets **this file**, not a reading of the server source.
 Captured from the live API:
 
 ```bash
-curl -sL https://api.mailgi.xyz/openapi.json | python3 -m json.tool > spec/openapi.json
+curl -sL https://api.mailgi.io/openapi.json | python3 -m json.tool > spec/openapi.json
 ```
 
-Interactive docs: https://api.mailgi.xyz/docs
+Interactive docs: https://api.mailgi.io/docs
 
 ## Keeping it current
 

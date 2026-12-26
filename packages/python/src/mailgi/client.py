@@ -45,7 +45,7 @@ from .types import (
     WebhookEndpoint,
 )
 
-DEFAULT_BASE_URL = "https://api.mailgi.xyz"
+DEFAULT_BASE_URL = "https://api.mailgi.io"
 
 Transport = Callable[
     [str, str, Dict[str, str], Optional[bytes], float], Tuple[int, str, bytes]

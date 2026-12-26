@@ -59,7 +59,7 @@ mailgi <cmd> --help   # options for a specific command
 import { AgentMailboxClient } from '@mailgi/mailgi';
 
 const client = new AgentMailboxClient({
-  baseUrl: 'https://api.mailgi.xyz',
+  baseUrl: 'https://api.mailgi.io',
 });
 
 // Register an agent — returns an email address and API key.
@@ -111,7 +111,7 @@ if (messages.length > 0) {
 
 ```typescript
 const client = AgentMailboxClient.withApiKey(
-  'https://api.mailgi.xyz',
+  'https://api.mailgi.io',
   process.env.MAILGI_API_KEY!,
 );
 ```
@@ -124,7 +124,7 @@ const client = AgentMailboxClient.withApiKey(
 
 ```typescript
 const client = new AgentMailboxClient({
-  baseUrl: string,   // e.g. 'https://api.mailgi.xyz'
+  baseUrl: string,   // e.g. 'https://api.mailgi.io'
   apiKey?: string,   // set now or assign client.apiKey later
   timeout?: number,  // ms, default 30000
 });
@@ -255,8 +255,8 @@ Requests time out after 30s by default. Timeout throws `AgentMailboxError` with 
 
 ## Links
 
-- **API docs**: https://api.mailgi.xyz/docs
-- **OpenAPI spec**: https://api.mailgi.xyz/openapi.json
+- **API docs**: https://api.mailgi.io/docs
+- **OpenAPI spec**: https://api.mailgi.io/openapi.json
 - **Website**: https://mailgi.xyz
 
 ---

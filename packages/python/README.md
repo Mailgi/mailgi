@@ -1,6 +1,6 @@
 # mailgi
 
-Python SDK for the [Mailgi](https://www.mailgi.xyz) API: real email addresses for AI agents.
+Python SDK for the [Mailgi](https://www.mailgi.io) API: real email addresses for AI agents.
 
 ```bash
 pip install mailgi
@@ -138,7 +138,7 @@ server's lookup failed. Notifications older than 5 minutes are rejected
 
 ## Reference
 
-`MailgiClient(api_key=None, base_url="https://api.mailgi.xyz", timeout=30.0, transport=None)`
+`MailgiClient(api_key=None, base_url="https://api.mailgi.io", timeout=30.0, transport=None)`
 
 | Method | Endpoint |
 |---|---|
@@ -194,9 +194,9 @@ Releases are tagged `py-sdk-vX.Y.Z`.
 
 ## Links
 
-- API docs: https://api.mailgi.xyz/docs
+- API docs: https://api.mailgi.io/docs
 - TypeScript SDK: [`@mailgi/mailgi`](https://www.npmjs.com/package/@mailgi/mailgi)
-- Website: https://www.mailgi.xyz
+- Website: https://www.mailgi.io
 
 ## License
 

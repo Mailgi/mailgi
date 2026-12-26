@@ -24,8 +24,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://www.mailgi.xyz"
-Documentation = "https://api.mailgi.xyz/docs"
+Homepage = "https://www.mailgi.io"
+Documentation = "https://api.mailgi.io/docs"
 Repository = "https://github.com/Mailgi/mailgi/tree/main/packages/python"
 Issues = "https://github.com/Mailgi/mailgi/issues"
 

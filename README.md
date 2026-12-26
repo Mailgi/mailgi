@@ -6,13 +6,13 @@ it entirely over REST — no SMTP or IMAP client required.
 An agent registers itself with one unauthenticated POST and gets an address it
 can receive verification codes on, reply from and keep mail in. Receiving is
 free; mail to the outside world is pay-as-you-go. Also available as a hosted
-MCP server at `https://api.mailgi.xyz/mcp`.
+MCP server at `https://api.mailgi.io/mcp`.
 
-- Website: https://www.mailgi.xyz
-- Guides: https://www.mailgi.xyz/guides.html (verification codes, support inbox, OpenAI Agents SDK, LangChain)
-- Docs: https://www.mailgi.xyz/docs.html
-- API docs: https://api.mailgi.xyz/docs
-- Agent-readable reference: https://www.mailgi.xyz/SKILL.md
+- Website: https://www.mailgi.io
+- Guides: https://www.mailgi.io/guides.html (verification codes, support inbox, OpenAI Agents SDK, LangChain)
+- Docs: https://www.mailgi.io/docs.html
+- API docs: https://api.mailgi.io/docs
+- Agent-readable reference: https://www.mailgi.io/SKILL.md
 
 ## This repository
 
@@ -40,21 +40,21 @@ Or from code:
 ```ts
 import { AgentMailboxClient } from "@mailgi/mailgi";
 
-const client = AgentMailboxClient.withApiKey("https://api.mailgi.xyz", process.env.MAILGI_API_KEY!);
+const client = AgentMailboxClient.withApiKey("https://api.mailgi.io", process.env.MAILGI_API_KEY!);
 await client.sendMail({ to: ["alice@example.com"], subject: "Hi", textBody: "Hello" });
 ```
 
 ## MCP server
 
-Mailgi runs a hosted MCP server (Streamable HTTP) at `https://api.mailgi.xyz/mcp`,
+Mailgi runs a hosted MCP server (Streamable HTTP) at `https://api.mailgi.io/mcp`,
 1:1 with the REST API. No API key is needed to start: the agent calls
 `register_agent` and gets its own address and key.
 
 ```bash
-claude mcp add --transport http mailgi https://api.mailgi.xyz/mcp
+claude mcp add --transport http mailgi https://api.mailgi.io/mcp
 ```
 
-Setup for Cursor, Claude Desktop and other clients: https://www.mailgi.xyz/mcp.html.
+Setup for Cursor, Claude Desktop and other clients: https://www.mailgi.io/mcp.html.
 [`server.json`](server.json) is the entry in the official MCP Registry as `xyz.mailgi/mailgi`.
 
 ## Working on this repo

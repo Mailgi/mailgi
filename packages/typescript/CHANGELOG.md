@@ -2,6 +2,11 @@
 
 Release tags are `ts-sdk-vX.Y.Z`. Entries before 0.2.0 live in the git history.
 
+## 0.4.0 — 2026-12-26
+
+The default API address is now `https://api.mailgi.io`. `https://api.mailgi.xyz`
+is the same API and keeps working, including in a saved CLI config. Mailboxes stay on `@mailgi.xyz`.
+
 ## 0.3.0 — 2026-11-04
 
 Free tier (API live since 2026-11-04): until a wallet's first top-up, sends

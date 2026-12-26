@@ -5,7 +5,7 @@ import pytest
 
 from mailgi import MailgiClient
 
-BASE = "https://api.mailgi.xyz"
+BASE = "https://api.mailgi.io"
 
 
 class FakeTransport:
